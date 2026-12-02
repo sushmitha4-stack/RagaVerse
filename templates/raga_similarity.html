@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raga Similarity Explorer | RagaVerse</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: #f5f3ef;
+            color: #292720;
+            min-height: 100vh;
+        }
+
+        .page {
+            max-width: 1150px;
+            margin: auto;
+            padding: 38px 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 38px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 750;
+            color: #292720;
+        }
+
+        .brand span {
+            color: #a36d3f;
+        }
+
+        .back-link {
+            color: #80542f;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .eyebrow {
+            color: #a36d3f;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            color: #777267;
+            line-height: 1.7;
+            max-width: 680px;
+            margin-bottom: 32px;
+        }
+
+        .comparison-panel {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            border: 1px solid #e8e1d7;
+            margin-bottom: 25px;
+        }
+
+        .selectors {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .field label {
+            display: block;
+            font-weight: 650;
+            margin-bottom: 10px;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd5c9;
+            border-radius: 9px;
+            background: #fff;
+            font-size: 15px;
+            color: #292720;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 14px 27px;
+            border: none;
+            border-radius: 9px;
+            background: #80542f;
+            color: white;
+            font-size: 15px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #634024;
+        }
+
+        .message {
+            margin-top: 18px;
+            color: #a04c32;
+            font-size: 14px;
+        }
+
+        .results {
+            display: none;
+        }
+
+        .score-panel {
+            background: #292720;
+            color: white;
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .score-label {
+            color: #d7c7b5;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .score {
+            font-size: 48px;
+            font-weight: 750;
+        }
+
+        .score-description {
+            color: #d7c7b5;
+            max-width: 370px;
+            line-height: 1.6;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .result-card {
+            background: white;
+            border: 1px solid #e8e1d7;
+            border-radius: 15px;
+            padding: 23px;
+            min-height: 150px;
+        }
+
+        .result-card h3 {
+            font-size: 14px;
+            color: #777267;
+            margin-bottom: 17px;
+        }
+
+        .swara-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .swara {
+            background: #f1e8dc;
+            color: #80542f;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .empty {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .formula {
+            margin-top: 22px;
+            padding: 20px;
+            background: #eee9e1;
+            border-radius: 12px;
+            color: #686256;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .selectors,
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .score-panel {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+
+        <header class="topbar">
+            <div class="brand">Raga<span>Verse</span></div>
+            <a href="/" class="back-link">← Back to Dashboard</a>
+        </header>
+
+        <section>
+            <div class="eyebrow">Explore musical relationships</div>
+            <h1>Raga Similarity Explorer</h1>
+            <p class="intro">
+                Compare two ragas based on their swara collections.
+                Discover the notes they share and the notes that make
+                each raga distinct.
+            </p>
+        </section>
+
+        <section class="comparison-panel">
+            <div class="selectors">
+
+                <div class="field">
+                    <label for="ragaA">First Raga</label>
+                    <select id="ragaA">
+                        <option value="">Select first raga</option>
+                        {% for raga in ragas %}
+                        <option value="{{ raga[0] }}">
+                            {{ raga[1] }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="ragaB">Second Raga</label>
+                    <select id="ragaB">
+                        <option value="">Select second raga</option>
+                        {% for raga in ragas %}
+                        <option value="{{ raga[0] }}">
+                            {{ raga[1] }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="button" onclick="compareRagas()">
+                Compare Ragas →
+            </button>
+
+            <p class="message" id="message"></p>
+        </section>
+
+        <section class="results" id="results">
+
+            <div class="score-panel">
+                <div>
+                    <div class="score-label">Swara Similarity</div>
+                    <div class="score" id="score">0%</div>
+                </div>
+
+                <p class="score-description" id="scoreDescription">
+                    Similarity between the selected ragas.
+                </p>
+            </div>
+
+            <div class="result-grid">
+
+                <div class="result-card">
+                    <h3>Common Swaras</h3>
+                    <div class="swara-list" id="common"></div>
+                </div>
+
+                <div class="result-card">
+                    <h3>Unique to First Raga</h3>
+                    <div class="swara-list" id="uniqueA"></div>
+                </div>
+
+                <div class="result-card">
+                    <h3>Unique to Second Raga</h3>
+                    <div class="swara-list" id="uniqueB"></div>
+                </div>
+
+            </div>
+
+            <div class="formula">
+                <strong>How is similarity calculated?</strong><br>
+                Jaccard Similarity = (Number of Common Swaras ÷
+                Number of Distinct Swaras in Both Ragas) × 100.<br><br>
+                This is a basic swara-set comparison. It does not measure
+                note order, gamakas, melodic phrases, or the complete
+                musical identity of a raga.
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const ragas = {{ ragas | tojson }};
+
+        function displaySwaras(elementId, swaras) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = "";
+
+            if (swaras.length === 0) {
+                element.innerHTML =
+                    '<span class="empty">No mapped swaras available</span>';
+                return;
+            }
+
+            swaras.forEach(function(note) {
+                const tag = document.createElement("span");
+                tag.className = "swara";
+                tag.textContent = note;
+                element.appendChild(tag);
+            });
+        }
+
+        function compareRagas() {
+            const idA = document.getElementById("ragaA").value;
+            const idB = document.getElementById("ragaB").value;
+
+            const message = document.getElementById("message");
+            const results = document.getElementById("results");
+
+            message.textContent = "";
+            results.style.display = "none";
+
+            if (!idA || !idB) {
+                message.textContent = "Please select both ragas.";
+                return;
+            }
+
+            if (idA === idB) {
+                message.textContent =
+                    "Please select two different ragas.";
+                return;
+            }
+
+            const ragaA = ragas.find(
+                raga => String(raga[0]) === idA
+            );
+
+            const ragaB = ragas.find(
+                raga => String(raga[0]) === idB
+            );
+
+            if (!ragaA || !ragaB) {
+                message.textContent =
+                    "Unable to find the selected ragas.";
+                return;
+            }
+
+            const setA = new Set(ragaA[2] || []);
+            const setB = new Set(ragaB[2] || []);
+
+            if (setA.size === 0 || setB.size === 0) {
+                message.textContent =
+                    "Swara mappings are missing for one or both ragas. Add their swara sequences before comparing.";
+                return;
+            }
+
+            const common = [...setA].filter(
+                note => setB.has(note)
+            );
+
+            const uniqueA = [...setA].filter(
+                note => !setB.has(note)
+            );
+
+            const uniqueB = [...setB].filter(
+                note => !setA.has(note)
+            );
+
+            const union = new Set([...setA, ...setB]);
+
+            const similarity =
+                (common.length / union.size) * 100;
+
+            document.getElementById("score").textContent =
+                similarity.toFixed(2) + "%";
+
+            document.getElementById("scoreDescription").textContent =
+                ragaA[1] + " and " + ragaB[1] +
+                " share " + common.length +
+                " distinct swaras out of " + union.size +
+                " distinct swaras.";
+
+            displaySwaras("common", common);
+            displaySwaras("uniqueA", uniqueA);
+            displaySwaras("uniqueB", uniqueB);
+
+            results.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>

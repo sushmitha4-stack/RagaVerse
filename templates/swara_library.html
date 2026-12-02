@@ -1,0 +1,190 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swara Collection | RagaVerse</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px;
+            background: #f7f1e7;
+            color: #3d3028;
+            font-family: Georgia, serif;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .back {
+            color: #a65c42;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        h1 {
+            color: #744332;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #88776b;
+            margin-bottom: 30px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .search {
+            width: 300px;
+            max-width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #dfd1bf;
+            border-radius: 8px;
+            background: #fffdf8;
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .swara-card {
+            background: #fffdf8;
+            padding: 25px;
+            border: 1px solid #eadfce;
+            border-radius: 12px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .swara-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(70,45,25,0.08);
+        }
+
+        .symbol {
+            font-size: 38px;
+            color: #a65c42;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .name {
+            font-size: 19px;
+            color: #744332;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #88776b;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 42px;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #f3e5d5;
+            color: #89543e;
+            font-size: 12px;
+        }
+
+        .empty {
+            color: #88776b;
+            text-align: center;
+            padding: 35px;
+            background: #fffdf8;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a href="/" class="back">← Back to Overview</a>
+
+    <h1>The Swara Collection</h1>
+
+    <p class="subtitle">
+        Explore the musical notes that form the foundation of Indian classical ragas.
+    </p>
+
+    <div class="top-section">
+        <h3>Musical Notes</h3>
+
+        <input
+            type="text"
+            id="searchInput"
+            class="search"
+            placeholder="Search by name, symbol or tradition..."
+            onkeyup="searchSwaras()"
+        >
+    </div>
+
+    <div class="grid" id="swaraGrid">
+
+        {% for swara in swaras %}
+
+        <div class="swara-card">
+
+            <div class="symbol">{{ swara[2] }}</div>
+
+            <div class="name">{{ swara[1] }}</div>
+
+            <div class="description">
+                {{ swara[3] or 'No description available.' }}
+            </div>
+
+            <span class="tag">{{ swara[4] }}</span>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            No Swaras found in the collection.
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script>
+    function searchSwaras() {
+        const input = document
+            .getElementById("searchInput")
+            .value.toLowerCase();
+
+        const cards = document.querySelectorAll(".swara-card");
+
+        cards.forEach(card => {
+            const text = card.innerText.toLowerCase();
+
+            card.style.display = text.includes(input)
+                ? "block"
+                : "none";
+        });
+    }
+</script>
+
+</body>
+</html>

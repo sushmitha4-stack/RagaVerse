@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'Edit Raga' if raga else 'Add New Raga' }} | RagaVerse</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Georgia, serif;
+            background: #f7f1e7;
+            color: #3d3028;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: #fffdf8;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(70,45,25,0.08);
+        }
+
+        .back {
+            color: #a65c42;
+            text-decoration: none;
+        }
+
+        h1 { color: #744332; }
+
+        .subtitle {
+            color: #88776b;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin: 20px 0 8px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dfd1bf;
+            border-radius: 7px;
+            background: #fffefa;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 28px;
+            padding: 14px 25px;
+            background: #a65c42;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #81442f; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a href="/ragas" class="back">← Back to Raga Library</a>
+
+    <h1>{{ 'Edit Raga' if raga else 'Add a New Raga' }}</h1>
+
+    <p class="subtitle">
+        {{ 'Update the details of this musical entry.' if raga else 'Expand the RagaVerse collection with a new musical entry.' }}
+    </p>
+
+    <form method="POST">
+
+        <label>Raga Name</label>
+        <input type="text"
+               name="raga_name"
+               value="{{ raga[1] if raga else '' }}"
+               placeholder="e.g. Hamsadhwani"
+               required>
+
+        <label>Tradition</label>
+        <select name="tradition_id" required>
+            <option value="">Select Tradition</option>
+
+            {% for tradition in traditions %}
+            <option value="{{ tradition[0] }}"
+                {% if raga and raga[2] == tradition[0] %}selected{% endif %}>
+                {{ tradition[1] }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Description</label>
+        <textarea name="description"
+                  placeholder="Enter a short description">{{ raga[3] if raga and raga[3] else '' }}</textarea>
+
+        <label>Arohana</label>
+        <input type="text"
+               name="arohana"
+               value="{{ raga[4] if raga and raga[4] else '' }}"
+               placeholder="e.g. S R2 G3 P N3 S">
+
+        <label>Avarohana</label>
+        <input type="text"
+               name="avarohana"
+               value="{{ raga[5] if raga and raga[5] else '' }}"
+               placeholder="e.g. S N3 P G3 R2 S">
+
+        <button type="submit">
+            {{ 'Update Raga' if raga else 'Save Raga' }}
+        </button>
+
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raga Composition Studio | RagaVerse</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 35px;
+            background: #f7f2e9;
+            color: #352a23;
+            font-family: Georgia, serif;
+        }
+
+        .container { max-width: 1100px; margin: auto; }
+
+        .back {
+            color: #a65337;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 { font-size: 34px; margin-bottom: 8px; }
+
+        .subtitle {
+            color: #817267;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: #fffdf8;
+            border: 1px solid #e8ddce;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .selectors {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8c7b5;
+            border-radius: 8px;
+            background: white;
+            font-size: 15px;
+        }
+
+        .notes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .note-card {
+            background: #f5eadb;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .note-card h3 { color: #a65337; margin-top: 0; }
+
+        .note-value {
+            font-size: 19px;
+            line-height: 1.8;
+            word-break: break-word;
+        }
+
+        .beat {
+            font-size: 30px;
+            color: #a65337;
+            font-weight: bold;
+        }
+
+        .composition {
+            padding: 15px;
+            border-bottom: 1px solid #eadfd2;
+        }
+
+        .composition:last-child { border-bottom: none; }
+
+        .composition h3 { margin: 0 0 7px; }
+
+        .muted { color: #817267; }
+
+        @media(max-width: 650px) {
+            body { padding: 18px; }
+            .selectors, .notes { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <a class="back" href="/">← Back to Dashboard</a>
+
+    <h1>Raga Composition Studio</h1>
+    <p class="subtitle">
+        Explore the relationship between ragas, swaras, talas and compositions.
+    </p>
+
+    <div class="panel">
+        <h2>Explore Musical Structure</h2>
+
+        <div class="selectors">
+            <div>
+                <label for="ragaSelect">Select Raga</label>
+                <select id="ragaSelect"></select>
+            </div>
+
+            <div>
+                <label for="talaSelect">Select Tala</label>
+                <select id="talaSelect"></select>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Raga Structure</h2>
+        <div class="notes">
+            <div class="note-card">
+                <h3>Arohana ↑</h3>
+                <div class="note-value" id="arohana">—</div>
+            </div>
+
+            <div class="note-card">
+                <h3>Avarohana ↓</h3>
+                <div class="note-value" id="avarohana">—</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Tala Information</h2>
+        <div class="beat" id="beatCount">—</div>
+        <p id="talaDescription" class="muted"></p>
+    </div>
+
+    <div class="panel">
+        <h2>Matching Compositions</h2>
+        <div id="compositionList"></div>
+    </div>
+
+</div>
+
+<script>
+       const ragas = {{ ragas | tojson }};
+       const talas = {{ talas | tojson }};
+       const compositions = {{ compositions | tojson }};
+
+    const ragaSelect = document.getElementById("ragaSelect");
+    const talaSelect = document.getElementById("talaSelect");
+
+    ragas.forEach(raga => {
+        const option = document.createElement("option");
+        option.value = raga[0];
+        option.textContent = raga[1];
+        ragaSelect.appendChild(option);
+    });
+
+    talas.forEach(tala => {
+        const option = document.createElement("option");
+        option.value = tala[0];
+        option.textContent = tala[1];
+        talaSelect.appendChild(option);
+    });
+
+    function updateStudio() {
+        const selectedRaga = ragas.find(
+            raga => String(raga[0]) === ragaSelect.value
+        );
+
+        const selectedTala = talas.find(
+            tala => String(tala[0]) === talaSelect.value
+        );
+
+        if (selectedRaga) {
+            document.getElementById("arohana").textContent =
+                selectedRaga[2] || "Not available";
+
+            document.getElementById("avarohana").textContent =
+                selectedRaga[3] || "Not available";
+        }
+
+        if (selectedTala) {
+            document.getElementById("beatCount").textContent =
+                selectedTala[2] + " Beats";
+
+            document.getElementById("talaDescription").textContent =
+                selectedTala[3] || "";
+        }
+
+        const matching = compositions.filter(composition =>
+            String(composition[2]) === ragaSelect.value &&
+            String(composition[3]) === talaSelect.value
+        );
+
+        const list = document.getElementById("compositionList");
+        list.innerHTML = "";
+
+        if (matching.length === 0) {
+            list.textContent =
+                "No compositions found for this Raga and Tala combination.";
+            return;
+        }
+
+        matching.forEach(composition => {
+            const card = document.createElement("div");
+            card.className = "composition";
+
+            const heading = document.createElement("h3");
+            heading.textContent = composition[1];
+
+            const details = document.createElement("p");
+            details.className = "muted";
+            details.textContent =
+                "Composer: " + (composition[4] || "Not specified") +
+                " | Language: " + (composition[5] || "Not specified");
+
+            card.appendChild(heading);
+            card.appendChild(details);
+            list.appendChild(card);
+        });
+    }
+
+    ragaSelect.addEventListener("change", updateStudio);
+    talaSelect.addEventListener("change", updateStudio);
+
+    updateStudio();
+</script>
+
+</body>
+</html>

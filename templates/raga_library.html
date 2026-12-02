@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raga Library | RagaVerse</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #f8f5ef;
+            color: #29251f;
+            font-family: 'DM Sans', sans-serif;
+            padding: 38px 5%;
+        }
+
+        .back {
+            color: #9c5837;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            gap: 15px;
+        }
+
+        .eyebrow {
+            color: #9c5837;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 500;
+        }
+
+        .add-btn {
+            background: #29251f;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .search {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e5dccf;
+            border-radius: 8px;
+            background: #fffdf9;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .records {
+            background: #fffdf9;
+            border: 1px solid #eae2d6;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 700px;
+        }
+
+        th {
+            background: #f1e9dd;
+            color: #897e6f;
+            font-size: 10px;
+            letter-spacing: 1px;
+            padding: 17px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 18px 17px;
+            border-top: 1px solid #eee7dd;
+            font-size: 13px;
+        }
+
+        .raga-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+        }
+
+        .tag {
+            background: #eee8dd;
+            color: #775c3c;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .notes {
+            color: #897e6f;
+            font-size: 12px;
+        }
+
+        .actions a {
+            color: #9c5837;
+            text-decoration: none;
+            margin-right: 12px;
+            font-size: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #897e6f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="/" class="back">← Back to Overview</a>
+
+    <div class="heading">
+        <div>
+            <div class="eyebrow">RAGAVERSE / COLLECTION</div>
+            <h1>The Raga Library</h1>
+        </div>
+
+        <a href="/raga/add" class="add-btn">+ Add New Raga</a>
+    </div>
+
+    <input
+        type="text"
+        class="search"
+        id="searchInput"
+        placeholder="Search by raga name or tradition..."
+        onkeyup="searchRagas()"
+    >
+
+    <div class="records">
+        <table id="ragaTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Raga Name</th>
+                    <th>Tradition</th>
+                    <th>Arohana</th>
+                    <th>Avarohana</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for raga in ragas %}
+                <tr>
+                    <td>#{{ raga[0] }}</td>
+                    <td class="raga-name">{{ raga[1] }}</td>
+                    <td><span class="tag">{{ raga[2] }}</span></td>
+                    <td class="notes">{{ raga[3] or '-' }}</td>
+                    <td class="notes">{{ raga[4] or '-' }}</td>
+                    <td class="actions">
+                        <a href="/raga/edit/{{ raga[0] }}">Edit</a>
+                       <form action="/raga/delete/{{ raga[0] }}" method="POST"
+      style="display:inline;"
+      onsubmit="return confirm('Are you sure you want to delete this raga?')">
+    <button type="submit"
+            style="background:none; border:none; color:#a65c42; cursor:pointer; font:inherit;">
+        Delete
+    </button>
+</form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty">No ragas found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function searchRagas() {
+            const input = document.getElementById("searchInput");
+            const filter = input.value.toLowerCase();
+            const rows = document.querySelectorAll("#ragaTable tbody tr");
+
+            rows.forEach(row => {
+                row.style.display = row.innerText.toLowerCase().includes(filter)
+                    ? ""
+                    : "none";
+            });
+        }
+    </script>
+
+</body>
+</html>

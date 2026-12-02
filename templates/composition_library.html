@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composition Library | RagaVerse</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Georgia, serif;
+            background: #f8f5ef;
+            color: #342d27;
+        }
+
+        .header {
+            padding: 35px 55px;
+            background: #fffdf9;
+            border-bottom: 1px solid #e8ded0;
+        }
+
+        .header h1 {
+            margin: 0;
+            color: #9c563e;
+            font-size: 32px;
+        }
+
+        .header p {
+            color: #8c8175;
+            margin-top: 8px;
+        }
+
+        .container {
+            padding: 35px 55px;
+        }
+
+        .intro {
+            margin-bottom: 25px;
+        }
+
+        .intro h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: #8c8175;
+            line-height: 1.6;
+        }
+
+        .composition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .composition-card {
+            background: #fffdf9;
+            border: 1px solid #eadfd1;
+            border-radius: 12px;
+            padding: 25px;
+            transition: 0.2s;
+        }
+
+        .composition-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(80, 55, 35, 0.08);
+        }
+
+        .composition-icon {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .composition-card h2 {
+            color: #9c563e;
+            font-size: 21px;
+            margin: 0 0 15px;
+        }
+
+        .detail {
+            margin: 10px 0;
+            color: #776d63;
+            font-size: 14px;
+        }
+
+        .detail strong {
+            color: #55483e;
+        }
+
+        .language {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #f3e6d9;
+            color: #92543e;
+            font-size: 12px;
+        }
+
+        .description {
+            color: #776d63;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-top: 16px;
+        }
+
+        .back-link {
+            .add-button {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 22px;
+    background: #9c563e;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.add-button:hover {
+    background: #7e402e;
+}
+            display: inline-block;
+            margin-top: 30px;
+            color: #9c563e;
+            text-decoration: none;
+        }
+
+        .empty-message {
+            color: #8c8175;
+            padding: 25px;
+            background: #fffdf9;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 650px) {
+            .header, .container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Composition Library</h1>
+        <a href="/composition/add" class="add-button">+ Add New Composition</a>
+        <p>Explore compositions through their ragas, talas and composers.</p>
+    </div>
+
+    <div class="container">
+
+        <div class="intro">
+            <h2>The Musical Collection</h2>
+            <p>
+                A curated archive of Indian classical compositions,
+                their melodic structures and rhythmic foundations.
+            </p>
+        </div>
+
+        {% if compositions %}
+
+        <div class="composition-grid">
+
+            {% for composition in compositions %}
+
+            <div class="composition-card">
+
+                <div class="composition-icon">♫</div>
+
+                <h2>{{ composition[1] }}</h2>
+
+                <div class="detail">
+                    <strong>Raga:</strong> {{ composition[2] }}
+                </div>
+
+                <div class="detail">
+                    <strong>Tala:</strong> {{ composition[3] }}
+                </div>
+
+                <div class="detail">
+                    <strong>Composer:</strong>
+                    {{ composition[4] or "Not specified" }}
+                </div>
+
+                <span class="language">
+                    {{ composition[5] or "Language not specified" }}
+                </span>
+
+                <p class="description">
+                    {{ composition[6] or "No description available." }}
+                </p>
+                <a href="/composition/edit/{{ composition[0] }}"
+   style="color: #9c563e; text-decoration: none; font-weight: bold;">
+    ✎ Edit Composition
+</a>
+<form action="/composition/delete/{{ composition[0] }}"
+      method="POST"
+      onsubmit="return confirm('Are you sure you want to delete this composition?');"
+      style="margin-top: 12px;">
+
+    <button type="submit"
+            style="background: #a65337; color: white; border: none;
+                   padding: 9px 16px; border-radius: 6px; cursor: pointer;">
+        Delete Composition
+    </button>
+
+</form>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-message">
+            No compositions have been added yet.
+        </div>
+
+        {% endif %}
+
+        <a href="/" class="back-link">← Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

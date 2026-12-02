@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RagaVerse | Admin Studio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #29251f;
+            --muted: #898174;
+            --paper: #f8f5ef;
+            --card: #fffdf9;
+            --accent: #9c5837;
+            --gold: #bd9458;
+            --line: #eae2d6;
+            --green: #65745a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 245px;
+            min-width: 245px;
+            background: #29251f;
+            color: #f8f5ef;
+            padding: 25px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            box-sizing: border-box;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            color: #d4aa70;
+        }
+
+        .subtitle {
+            color: #b5a995;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-top: 7px;
+            text-transform: uppercase;
+        }
+
+        .nav-label {
+            display: block;
+            width: 100%;
+            flex-shrink: 0;
+            color: #a99c89;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin: 32px 0 15px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            min-height: 42px;
+            flex-shrink: 0;
+            box-sizing: border-box;
+            padding: 11px 12px;
+            margin-bottom: 4px;
+            color: #e8dfd1;
+            text-decoration: none;
+            font-size: 12px;
+            line-height: 1.4;
+            white-space: normal;
+            border-radius: 7px;
+            transition: background 0.2s ease;
+        }
+
+        .nav-item:hover {
+            background: #40372d;
+        }
+
+        .nav-item.active {
+            background: #514436;
+            color: #e5c18a;
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 38px 5%;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 42px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 500;
+        }
+
+        .date {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* Welcome Section */
+        .welcome {
+            background: #e9dfd0;
+            border-radius: 14px;
+            padding: 30px 34px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #746653;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 540px;
+        }
+
+        .welcome-mark {
+            position: absolute;
+            right: 35px;
+            top: 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 105px;
+            color: #c5ad8d;
+            opacity: 0.45;
+        }
+
+        /* Statistics */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+            margin-bottom: 27px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 23px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-top: 12px;
+        }
+
+        .stat-note {
+            font-size: 11px;
+            color: var(--green);
+            margin-top: 6px;
+        }
+
+        /* Archive Insights */
+        .insights-section {
+            margin-bottom: 30px;
+        }
+
+        .insights-section h2 {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--ink);
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 16px;
+        }
+
+        .insights-table {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .insights-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .insights-table th {
+            background: #f5f0e7;
+            color: var(--muted);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: left;
+            padding: 14px;
+        }
+
+        .insights-table td {
+            padding: 13px 14px;
+            border-top: 1px solid var(--line);
+            font-size: 13px;
+            color: var(--ink);
+        }
+
+        .insights-table tr:hover {
+            background: #faf6ef;
+        }
+
+        /* Recently Added Ragas */
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            font-weight: 500;
+        }
+
+        .records {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 16px 20px;
+            background: #f5f0e8;
+        }
+
+        td {
+            padding: 17px 20px;
+            border-top: 1px solid var(--line);
+            font-size: 13px;
+        }
+
+        .raga-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+        }
+
+        .tag {
+            background: #eee8dd;
+            color: #775c3c;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+        }
+
+        /* Responsive Design */
+        @media(max-width: 800px) {
+            .sidebar {
+                width: 180px;
+                min-width: 180px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .main {
+                padding: 25px 18px;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .sidebar {
+                display: none;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .welcome-mark {
+                display: none;
+            }
+
+            .records,
+            .insights-table {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">Raga<span>Verse</span></div>
+        <div class="subtitle">The music archive</div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <div class="nav-item active">◈ &nbsp; Overview</div>
+
+        <a href="/ragas" class="nav-item">
+            ♫ &nbsp; Raga Library
+        </a>
+
+        <a href="/swaras" class="nav-item">
+            ♫ &nbsp; Swara Collection
+        </a>
+
+        <a href="/talas" class="nav-item">
+            ◷ &nbsp; Tala Library
+        </a>
+
+        <a href="/compositions" class="nav-item">
+            ♧ &nbsp; Compositions
+        </a>
+
+        <a href="/artists" class="nav-item">
+            ♙ &nbsp; Artists
+        </a>
+
+        <a href="/studio" class="nav-item">
+            ✧ &nbsp; Raga Composition Studio
+        </a>
+
+        <a href="/raga-similarity" class="nav-item">
+            ◉ &nbsp; Raga Similarity Explorer
+        </a>
+
+        <div class="nav-label">SYSTEM</div>
+        <div class="nav-item">⚙ &nbsp; Administration</div>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">RAGAVERSE / OVERVIEW</div>
+                <h1>Good evening, Admin.</h1>
+            </div>
+
+            <div class="date">
+                CLASSICAL MUSIC KNOWLEDGE SYSTEM
+            </div>
+        </header>
+
+        <!-- Welcome -->
+        <section class="welcome">
+            <div class="welcome-mark">सा</div>
+
+            <h2>A living archive of Indian classical music.</h2>
+
+            <p>
+                Explore the traditions, discover ragas, understand swaras
+                and preserve the rich heritage of Indian classical
+                compositions — all in one place.
+            </p>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-label">Total Ragas</div>
+                <div class="stat-number">{{ raga_count }}</div>
+                <div class="stat-note">Registered in the archive</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Music Traditions</div>
+                <div class="stat-number">{{ tradition_count }}</div>
+                <div class="stat-note">Carnatic & Hindustani</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Swara Collection</div>
+                <div class="stat-number">{{ swara_count }}</div>
+                <div class="stat-note">Musical note records</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Tala Library</div>
+                <div class="stat-number">{{ tala_count }}</div>
+                <div class="stat-note">Rhythmic cycles</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Artists</div>
+                <div class="stat-number">{{ artist_count }}</div>
+                <div class="stat-note">Artists and composers</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Compositions</div>
+                <div class="stat-number">{{ composition_count }}</div>
+                <div class="stat-note">Musical compositions</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Recordings</div>
+                <div class="stat-number">{{ recording_count }}</div>
+                <div class="stat-note">Archived performances</div>
+            </div>
+
+        </section>
+
+        <!-- Archive Insights -->
+        <section class="insights-section">
+
+            <h2>Archive Insights</h2>
+
+            <p class="section-description">
+                Composition distribution across the raga collection
+            </p>
+
+            <div class="insights-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Raga</th>
+                            <th>Tradition</th>
+                            <th>Compositions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in raga_insights %}
+                        <tr>
+                            <td>{{ item[0] }}</td>
+                            <td>{{ item[1] }}</td>
+                            <td>{{ item[2] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Recently Added Ragas -->
+        <section>
+
+            <div class="section-heading">
+                <h2>Recently added ragas</h2>
+            </div>
+
+            <div class="records">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Raga</th>
+                            <th>Tradition</th>
+                            <th>Record ID</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for raga in recent_ragas %}
+                        <tr>
+                            <td class="raga-name">{{ raga[1] }}</td>
+                            <td>
+                                <span class="tag">{{ raga[2] }}</span>
+                            </td>
+                            <td>#{{ raga[0] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+</body>
+</html>

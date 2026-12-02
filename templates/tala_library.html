@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tala Explorer | RagaVerse</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px;
+            background: #f7f1e7;
+            color: #3d3028;
+            font-family: Georgia, serif;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .back {
+            color: #a65c42;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        h1 {
+            color: #744332;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #88776b;
+            margin-bottom: 35px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .tala-card {
+            background: #fffdf8;
+            padding: 28px;
+            border: 1px solid #eadfce;
+            border-radius: 13px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .tala-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(70,45,25,0.08);
+        }
+
+        .beats {
+            font-size: 36px;
+            color: #a65c42;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .tala-name {
+            font-size: 21px;
+            color: #744332;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #88776b;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 45px;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #f3e5d5;
+            color: #89543e;
+            font-size: 12px;
+        }
+
+        .beat-label {
+            font-size: 12px;
+            color: #88776b;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a href="/" class="back">← Back to Overview</a>
+
+    <h1>The Tala Explorer</h1>
+
+    <p class="subtitle">
+        Discover the rhythmic cycles that bring Indian classical music to life.
+    </p>
+
+    <div class="grid">
+
+        {% for tala in talas %}
+
+        <div class="tala-card">
+
+            <div class="beat-label">Total Beats</div>
+
+            <div class="beats">{{ tala[2] }}</div>
+
+            <div class="tala-name">{{ tala[1] }}</div>
+
+            <div class="description">
+                {{ tala[3] or 'No description available.' }}
+            </div>
+
+            <span class="tag">{{ tala[4] }}</span>
+
+        </div>
+
+        {% else %}
+
+        <p>No Talas found in the collection.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+</body>
+</html>

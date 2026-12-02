@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artist Library | RagaVerse</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Georgia, serif;
+            background: #f8f5ef;
+            color: #342d27;
+        }
+
+        .header {
+            padding: 35px 55px;
+            background: #fffdf9;
+            border-bottom: 1px solid #e8ded0;
+        }
+
+        .header h1 {
+            margin: 0;
+            color: #9c563e;
+            font-size: 32px;
+        }
+
+        .header p {
+            color: #8c8175;
+            margin-top: 8px;
+        }
+
+        .container {
+            padding: 35px 55px;
+        }
+
+        .artist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .artist-card {
+            background: #fffdf9;
+            border: 1px solid #eadfd1;
+            border-radius: 12px;
+            padding: 25px;
+            transition: 0.2s;
+        }
+
+        .artist-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(80, 55, 35, 0.08);
+        }
+
+        .artist-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .artist-card h2 {
+            color: #9c563e;
+            font-size: 21px;
+            margin: 0 0 10px;
+        }
+
+        .artist-type {
+            display: inline-block;
+            background: #f3e6d9;
+            color: #92543e;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .artist-card p {
+            color: #776d63;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .tradition {
+            color: #a27a43;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #9c563e;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Artist Archive</h1>
+        <p>Discover the artists who shaped Indian classical music.</p>
+    </div>
+
+    <div class="container">
+
+        <div class="artist-grid">
+
+            {% for artist in artists %}
+            <div class="artist-card">
+
+                <div class="artist-icon">♬</div>
+
+                <h2>{{ artist[1] }}</h2>
+
+                <span class="artist-type">
+                    {{ artist[2] }}
+                </span>
+
+                <p>{{ artist[3] or "No biography available." }}</p>
+
+                <div class="tradition">
+                    {{ artist[4] }}
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <a href="/" class="back-link">← Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

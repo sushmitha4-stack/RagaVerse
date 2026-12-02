@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composition Form | RagaVerse</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 35px;
+            background: #f7f2e9;
+            color: #352a23;
+            font-family: Georgia, serif;
+        }
+
+        .container { max-width: 760px; margin: auto; }
+
+        a {
+            color: #a65337;
+            text-decoration: none;
+        }
+
+        h1 { margin-bottom: 8px; }
+
+        .subtitle { color: #817267; margin-bottom: 25px; }
+
+        .panel {
+            background: #fffdf8;
+            border: 1px solid #e8ddce;
+            border-radius: 14px;
+            padding: 28px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8c7b5;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 24px;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 7px;
+            background: #a65337;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #87412c; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <a href="/compositions">← Back to Composition Library</a>
+
+    <h1>{{ "Edit Composition" if composition else "Add New Composition" }}</h1>
+    <p class="subtitle">Enter the musical details of the composition.</p>
+
+    <div class="panel">
+        <form method="POST">
+
+            <label for="title">Composition Title</label>
+            <input
+                type="text"
+                id="title"
+                name="composition_title"
+                value="{{ composition[1] if composition else '' }}"
+                required
+            >
+
+            <label for="raga">Raga</label>
+            <select id="raga" name="raga_id" required>
+                <option value="">Select Raga</option>
+                {% for raga in ragas %}
+                <option value="{{ raga[0] }}"
+                    {% if composition and composition[2] == raga[0] %}selected{% endif %}>
+                    {{ raga[1] }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label for="tala">Tala</label>
+            <select id="tala" name="tala_id" required>
+                <option value="">Select Tala</option>
+                {% for tala in talas %}
+                <option value="{{ tala[0] }}"
+                    {% if composition and composition[3] == tala[0] %}selected{% endif %}>
+                    {{ tala[1] }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label for="language">Language</label>
+            <input
+                type="text"
+                id="language"
+                name="language"
+                value="{{ composition[4] if composition else '' }}"
+                placeholder="Example: Telugu"
+            >
+
+            <label for="description">Description</label>
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Enter details about the composition..."
+            >{{ composition[5] if composition else '' }}</textarea>
+
+            <button type="submit">
+                {{ "Update Composition" if composition else "Save Composition" }}
+            </button>
+
+        </form>
+    </div>
+</div>
+</body>
+</html>
